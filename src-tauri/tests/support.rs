@@ -6,6 +6,7 @@ use cc_switch_lib::{
 };
 
 /// 为测试设置隔离的 HOME 目录，避免污染真实用户数据。
+#[allow(dead_code)]
 pub fn ensure_test_home() -> &'static Path {
     static HOME: OnceLock<PathBuf> = OnceLock::new();
     HOME.get_or_init(|| {
@@ -26,6 +27,7 @@ pub fn ensure_test_home() -> &'static Path {
 }
 
 /// 清理测试目录中生成的配置文件与缓存。
+#[allow(dead_code)]
 pub fn reset_test_fs() {
     let home = ensure_test_home();
     for sub in [
