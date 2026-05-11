@@ -359,6 +359,10 @@ function ProviderFormFull({
     return initialData?.meta?.apiFormat ?? "anthropic";
   });
 
+  const [localApiKeyHeaderName, setLocalApiKeyHeaderName] = useState<
+    string | undefined
+  >(() => initialData?.meta?.apiKeyHeaderName);
+
   const handleApiFormatChange = useCallback((format: ClaudeApiFormat) => {
     setLocalApiFormat(format);
   }, []);
@@ -1222,6 +1226,10 @@ function ProviderFormFull({
         supportsFullUrl && category !== "official" && localIsFullUrl
           ? true
           : undefined,
+      apiKeyHeaderName:
+        category !== "official" && localApiKeyHeaderName?.trim()
+          ? localApiKeyHeaderName.trim()
+          : undefined,
     };
 
     if (!isCodexOauthProvider && "codexFastMode" in nextMeta) {
@@ -1825,6 +1833,8 @@ function ProviderFormFull({
               onApiKeyFieldChange={handleApiKeyFieldChange}
               isFullUrl={localIsFullUrl}
               onFullUrlChange={setLocalIsFullUrl}
+              apiKeyHeaderName={localApiKeyHeaderName}
+              onApiKeyHeaderNameChange={setLocalApiKeyHeaderName}
             />
           )}
 
@@ -1854,6 +1864,8 @@ function ProviderFormFull({
               modelName={codexModelName}
               onModelNameChange={handleCodexModelNameChange}
               speedTestEndpoints={speedTestEndpoints}
+              apiKeyHeaderName={localApiKeyHeaderName}
+              onApiKeyHeaderNameChange={setLocalApiKeyHeaderName}
             />
           )}
 
@@ -1883,6 +1895,8 @@ function ProviderFormFull({
               model={geminiModel}
               onModelChange={handleGeminiModelChange}
               speedTestEndpoints={speedTestEndpoints}
+              apiKeyHeaderName={localApiKeyHeaderName}
+              onApiKeyHeaderNameChange={setLocalApiKeyHeaderName}
             />
           )}
 
